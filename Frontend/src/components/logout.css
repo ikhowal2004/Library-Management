@@ -1,0 +1,34 @@
+
+.logout-btn {
+  background-color: white !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.logout-btn:hover {
+  background-color: white !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.logout-btn:focus {
+  background-color: white !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.logout-btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.logout-btn:active {
+  background-color: white !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.logout-btn * {
+  box-shadow: none !important;
+}

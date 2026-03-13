@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif;
+      background: #f9f9f9;
+      color: #000716;
+      line-height: 1.5;
+    }
+
+    .top-navigation {
+      background: #232f3e;
+      color: white;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 48px;
+      border-bottom: 2px solid #4a9eda;
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-user {
+      font-size: 14px;
+      color: #aab7b8;
+    }
+
+    .nav-button {
+      padding: 6px 16px;
+      background: transparent;
+      border: 1px solid #879596;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+
+    .nav-button:hover {
+      background: #37475a;
+      border-color: #aab7b8;
+    }
+
+    .breadcrumb {
+      padding: 16px 24px;
+      background: white;
+      border-bottom: 1px solid #e9ebed;
+      font-size: 14px;
+      color: #545b64;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger-btn {
+      padding: 8px 12px;
+      background: white;
+      border: 2px solid #545b64;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #000716;
+      transition: all 0.15s;
+    }
+
+    .hamburger-btn:hover {
+      background: #f0f0f0;
+      border-color: #000716;
+    }
+
+    .breadcrumb a {
+      color: #0972d3;
+      text-decoration: none;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 110px);
+    }
+
+    .side-menu {
+      position: fixed;
+      left: -300px;
+      top: 0;
+      width: 280px;
+      height: 100%;
+      background: #232f3e;
+      z-index: 1001;
+      transition: left 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .side-menu.open {
+      left: 0;
+    }
+
+    .side-menu-header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #37475a;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .close-menu {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+
+    .close-menu:hover {
+      background: #37475a;
+    }
+
+    .side-menu-section {
+      padding: 20px 0;
+    }
+
+    .side-menu-title {
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #aab7b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .side-menu-item {
+      padding: 12px 20px;
+      color: #aab7b8;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-menu-item:hover {
+      background: #37475a;
+      color: white;
+    }
+
+    .side-menu-item.active {
+      background: #0972d3;
+      color: white;
+      border-left: 4px solid #4a9eda;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 24px;
+    }
+
+    .content-header {
+      background: linear-gradient(135deg, #0972d3 0%, #4a9eda 100%);
+      padding: 32px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(9,114,211,0.3);
+      margin-bottom: 24px;
+      color: white;
+    }
+
+    .header-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header-subtitle {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .section-container {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 1px 0 rgba(0,28,36,0.3);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #000716;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e9ebed;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #000716;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 8px 12px;
+      border: 2px solid #545b64;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #0972d3;
+      box-shadow: 0 0 0 2px rgba(9,114,211,0.25);
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: #0972d3;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0762af;
+    }
+
+    .btn-secondary {
+      background: #545b64;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #414950;
+    }
+
+    .btn-danger {
+      background: #d91515;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #ba0e0e;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 2px solid #545b64;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      transition: all 0.15s;
+    }
+
+    .search-bar:focus-within {
+      border-color: #0972d3;
+      box-shadow: 0 0 0 2px rgba(9,114,211,0.25);
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 14px;
+      background: transparent;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #000716;
+      margin-bottom: 6px;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 8px 28px 8px 12px;
+      border: 2px solid #545b64;
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: #0972d3;
+      box-shadow: 0 0 0 2px rgba(9,114,211,0.25);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 16px;
+      background: white;
+    }
+
+    .book-card {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      background: white;
+      border: 2px solid #e9ebed;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+
+    .book-card:hover {
+      background: #f9f9f9;
+      border-color: #0972d3;
+      box-shadow: 0 4px 8px rgba(0,28,36,0.15);
+    }
+
+    .book-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .book-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0972d3;
+    }
+
+    .book-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5f6b7a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      color: #000716;
+      font-weight: 500;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .book-actions .btn {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .book-image-wrapper {
+      width: 120px;
+      height: 160px;
+      flex-shrink: 0;
+      background: #f0f0f0;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 60px 20px;
+      color: #9ba7b6;
+      font-size: 16px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,7,22,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 32px;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(0,28,36,0.5);
+    }
+
+    .modal-header {
+      font-size: 24px;
+      font-weight: 700;
+      color: #000716;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e9ebed;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      justify-content: flex-end;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e9ebed;
+    }
+
+    th {
+      background: #f9f9f9;
+      font-weight: 700;
+      color: #000716;
+      font-size: 14px;
+    }
+
+    td {
+      font-size: 14px;
+      color: #545b64;
+    }
+
+    .role-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      display: inline-block;
+    }
+
+    .role-admin {
+      background: #d91515;
+    }
+
+    .role-student {
+      background: #1d8102;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .book-card {
+        flex-direction: column;
+      }
+
+      .book-image-wrapper {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-navigation">
+    <a href="#" class="nav-logo">📚 Library Admin Portal</a>
+    <div class="nav-right">
+      <span class="nav-user" id="navUserName">Admin</span>
+      <button class="nav-button" id="logoutButton">Sign out</button>
+    </div>
+  </div>
+
+  <div class="breadcrumb">
+    <button class="hamburger-btn" id="hamburgerBtn">☰</button>
+    <span id="currentSection">All Books</span>
+  </div>
+
+  <div class="side-menu" id="sideMenu">
+    <div class="side-menu-header">
+      <span>Admin Menu</span>
+      <button class="close-menu" id="closeMenu">✕</button>
+    </div>
+    <div class="side-menu-section">
+      <div class="side-menu-title">Management</div>
+      <div class="side-menu-item active" data-section="books">
+        📚 All Books
+      </div>
+      <div class="side-menu-item" data-section="add-book">
+        ➕ Add New Book
+      </div>
+      <div class="side-menu-item" data-section="rent-records">
+        📋 Rent Records
+      </div>
+      <div class="side-menu-item" data-section="members">
+        👥 View Members
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+    <div class="main-content">
+      <div class="content-header">
+        <div class="header-title">📚 Welcome to Your Library Hub</div>
+        <div class="header-subtitle">Manage your entire library collection with ease - Track books, monitor rentals, and engage with members</div>
+      </div>
+
+      <!-- Add Book Section -->
+      <div class="section-container hidden" id="addBookSection">
+        <div class="section-title">📖 Add New Book</div>
+        <form id="bookForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="title" placeholder="Enter book title" required />
+            </div>
+            <div class="form-group">
+              <label>Author</label>
+              <input type="text" id="author" placeholder="Enter author name" required />
+            </div>
+            <div class="form-group">
+              <label>Published Date</label>
+              <input type="date" id="publishedDate" required />
+            </div>
+            <div class="form-group">
+              <label>Genre</label>
+              <input type="text" id="genre" placeholder="Enter genre" required />
+            </div>
+            <div class="form-group">
+              <label>Total Copies</label>
+              <input type="number" id="totalCopies" placeholder="Enter total copies" required min="1" />
+            </div>
+            <div class="form-group full-width">
+              <label>Image URL</label>
+              <input type="text" id="image" placeholder="Enter image URL (optional)" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Book</button>
+        </form>
+      </div>
+
+      <!-- Books View Section -->
+      <div id="booksViewSection">
+        <!-- Search & Filter Section -->
+        <div class="section-container">
+          <div class="section-title">🔍 Search Books</div>
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Search by title, author, or genre..." />
+          </div>
+          <div class="filters-row">
+            <div class="filter-group">
+              <label>Genre</label>
+              <select id="genreFilter" class="filter-select">
+                <option value="">All Genres</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Author</label>
+              <select id="authorFilter" class="filter-select">
+                <option value="">All Authors</option>
+              </select>
+            </div>
+            <div class="filter-group" style="display: flex; align-items: end;">
+              <button id="clearFilters" class="btn btn-secondary" style="width: 100%;">Clear Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="section-container">
+          <div class="section-title">📚 All Books (<span id="bookCount">0</span>)</div>
+          <div id="bookContainer" class="books-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">Edit Book</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Title</label>
+          <input id="editTitle" placeholder="Title" required />
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input id="editAuthor" placeholder="Author" required />
+        </div>
+        <div class="form-group">
+          <label>Genre</label>
+          <input id="editGenre" placeholder="Genre" required />
+        </div>
+        <div class="form-group">
+          <label>Published Date</label>
+          <input id="editPublishedDate" type="date" required />
+        </div>
+        <div class="form-group">
+          <label>Available Copies</label>
+          <input id="editAvailableCopies" type="number" placeholder="Available Copies" required />
+        </div>
+        <div class="form-group">
+          <label>Total Copies</label>
+          <input id="editTotalCopies" type="number" placeholder="Total Copies" required />
+        </div>
+        <div class="form-group full-width">
+          <label>Image URL</label>
+          <input id="editImage" placeholder="Image URL" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeEditModal()" class="btn btn-secondary">Cancel</button>
+        <button onclick="submitEdit()" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header">Confirm Delete</div>
+      <p style="margin-bottom: 24px; color: #545b64;">Are you sure you want to delete this book? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button onclick="closeDeleteModal()" class="btn btn-secondary">Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger">Delete Book</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rent Records Modal -->
+  <div id="rentRecordsModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-header">📋 Rent Records</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Book Title</th>
+            <th>Rented By</th>
+            <th>Return Date</th>
+          </tr>
+        </thead>
+        <tbody id="rentRecordsBody"></tbody>
+      </table>
+      <div class="modal-actions">
+        <button onclick="closeRentRecordsModal()" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Members Modal -->
+  <div id="membersModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-header">👥 Registered Members</div>
+      <table>
+        <thead>
+          <tr>
+            <th>User Name</th>
+            <th>Date Joined</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="membersTableBody"></tbody>
+      </table>
+      <div class="modal-actions">
+        <button onclick="closeMembersModal()" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content" style="max-width: 400px; text-align: center;">
+      <div style="font-size: 64px; margin-bottom: 16px;">✅</div>
+      <div class="modal-header" style="border: none;">Book Added Successfully!</div>
+      <p style="margin-bottom: 24px; color: #545b64;">Your book has been added to the library collection.</p>
+      <div class="modal-actions" style="justify-content: center;">
+        <button onclick="closeSuccessModal()" class="btn btn-primary">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let editingBookId = null;
+    let deleteBookId = null;
+    let allBooks = [];
+    let filteredBooks = [];
+    let currentSection = 'books';
+
+    function toggleMenu() {
+      const menu = document.getElementById('sideMenu');
+      const overlay = document.getElementById('overlay');
+      menu.classList.toggle('open');
+      overlay.classList.toggle('show');
+    }
+
+    function closeMenuHandler() {
+      const menu = document.getElementById('sideMenu');
+      const overlay = document.getElementById('overlay');
+      menu.classList.remove('open');
+      overlay.classList.remove('show');
+    }
+
+    function switchSection(section) {
+      currentSection = section;
+      
+      document.querySelectorAll('.side-menu-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      document.querySelector(`[data-section="${section}"]`).classList.add('active');
+      
+      const addBookSection = document.getElementById('addBookSection');
+      const booksViewSection = document.getElementById('booksViewSection');
+      
+      if (section === 'add-book') {
+        document.getElementById('currentSection').textContent = 'Add New Book';
+        addBookSection.classList.remove('hidden');
+        booksViewSection.classList.add('hidden');
+        closeMenuHandler();
+      } else if (section === 'rent-records') {
+        document.getElementById('currentSection').textContent = 'Rent Records';
+        addBookSection.classList.add('hidden');
+        booksViewSection.classList.add('hidden');
+        closeMenuHandler();
+        loadRentRecords();
+      } else if (section === 'members') {
+        document.getElementById('currentSection').textContent = 'Members';
+        addBookSection.classList.add('hidden');
+        booksViewSection.classList.add('hidden');
+        closeMenuHandler();
+        loadMembers();
+      } else {
+        document.getElementById('currentSection').textContent = 'All Books';
+        addBookSection.classList.add('hidden');
+        booksViewSection.classList.remove('hidden');
+        closeMenuHandler();
+      }
+    }
+
+    async function loadBooks() {
+      try {
+        const res = await fetch("/api/books");
+        if (!res.ok) throw new Error("Failed to fetch books");
+        const books = await res.json();
+
+        allBooks = books;
+        filteredBooks = [...books];
+
+        populateFilters();
+        displayBooks();
+      } catch (error) {
+        console.error("Error loading books:", error);
+        alert("Failed to load books.");
+      }
+    }
+
+    function populateFilters() {
+      const genres = [...new Set(allBooks.map(b => b.genre))].sort();
+      const authors = [...new Set(allBooks.map(b => b.author))].sort();
+
+      const genreFilter = document.getElementById("genreFilter");
+      const authorFilter = document.getElementById("authorFilter");
+
+      genreFilter.innerHTML = '<option value="">All Genres</option>';
+      genres.forEach(g => {
+        genreFilter.innerHTML += `<option value="${g}">${g}</option>`;
+      });
+
+      authorFilter.innerHTML = '<option value="">All Authors</option>';
+      authors.forEach(a => {
+        authorFilter.innerHTML += `<option value="${a}">${a}</option>`;
+      });
+    }
+
+    function applyFilters() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const genre = document.getElementById("genreFilter").value;
+      const author = document.getElementById("authorFilter").value;
+
+      filteredBooks = allBooks.filter(book => {
+        const matchesSearch = book.title.toLowerCase().includes(search) ||
+                             book.author.toLowerCase().includes(search) ||
+                             book.genre.toLowerCase().includes(search);
+        const matchesGenre = !genre || book.genre === genre;
+        const matchesAuthor = !author || book.author === author;
+
+        return matchesSearch && matchesGenre && matchesAuthor;
+      });
+
+      displayBooks();
+    }
+
+    function clearFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("genreFilter").value = "";
+      document.getElementById("authorFilter").value = "";
+      filteredBooks = [...allBooks];
+      displayBooks();
+    }
+
+    function displayBooks() {
+      const container = document.getElementById("bookContainer");
+      const bookCount = document.getElementById("bookCount");
+      
+      bookCount.textContent = filteredBooks.length;
+
+      if (filteredBooks.length === 0) {
+        container.innerHTML = '<div class="empty-message">No books found</div>';
+        return;
+      }
+
+      container.innerHTML = filteredBooks.map(book => {
+        const published = new Date(book.publishedDate).toLocaleDateString('en-US', { 
+          day: '2-digit', 
+          month: 'short', 
+          year: 'numeric' 
+        });
+
+        return `
+          <div class="book-card">
+            <div class="book-details">
+              <div class="book-title">${book.title}</div>
+              <div class="book-meta">
+                <div class="meta-item">
+                  <span class="meta-label">Author</span>
+                  <span class="meta-value">${book.author}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Genre</span>
+                  <span class="meta-value">${book.genre}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Published</span>
+                  <span class="meta-value">${published}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Available</span>
+                  <span class="meta-value">${book.availableCopies} / ${book.totalCopies}</span>
+                </div>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-primary" onclick="openEditModal('${book._id}')">Edit</button>
+                <button class="btn btn-danger" onclick="deleteBook('${book._id}')">Delete</button>
+              </div>
+            </div>
+            <div class="book-image-wrapper">
+              <img src="${book.image || 'https://placehold.co/120x160'}" alt="${book.title}" class="book-image" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadRentRecords() {
+      const tbody = document.getElementById("rentRecordsBody");
+      tbody.innerHTML = "";
+      
+      try {
+        const res = await fetch("/api/rent/records");
+        
+        if (!res.ok) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 40px; color: #9ba7b6; font-size: 16px;">📋 No rent records found</td></tr>';
+          document.getElementById("rentRecordsModal").classList.add('show');
+          return;
+        }
+        
+        const records = await res.json();
+
+        if (!records || records.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 40px; color: #9ba7b6; font-size: 16px;">📋 No rent records found</td></tr>';
+        } else {
+          records.forEach(record => {
+            const returnDate = new Date(record.returnDate).toLocaleDateString();
+            tbody.innerHTML += `
+              <tr>
+                <td>${record.bookTitle}</td>
+                <td>${record.userName}</td>
+                <td>${returnDate}</td>
+              </tr>
+            `;
+          });
+        }
+
+        document.getElementById("rentRecordsModal").classList.add('show');
+      } catch (error) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 40px; color: #9ba7b6; font-size: 16px;">📋 No rent records found</td></tr>';
+        document.getElementById("rentRecordsModal").classList.add('show');
+      }
+    }
+
+    async function loadMembers() {
+      try {
+        const res = await fetch(`/api/user?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Failed");
+        const users = await res.json();
+
+        const tbody = document.getElementById("membersTableBody");
+        tbody.innerHTML = "";
+
+        if (users.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No members found</td></tr>';
+        } else {
+          users.forEach(user => {
+            let joinDate = "Unknown";
+            if (user.createdAt) {
+              const date = new Date(user.createdAt);
+              if (!isNaN(date.getTime())) {
+                joinDate = date.toLocaleDateString('en-US', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric'
+                }) + ', ' + date.toLocaleTimeString('en-US', {
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  hour12: true
+                });
+              }
+            }
+
+            const role = user.role || "student";
+            const roleClass = role === "admin" ? "role-admin" : "role-student";
+            const roleText = role.charAt(0).toUpperCase() + role.slice(1);
+
+            tbody.innerHTML += `
+              <tr>
+                <td>${user.Name || "Unknown"}</td>
+                <td>${joinDate}</td>
+                <td><span class="role-badge ${roleClass}">${roleText}</span></td>
+              </tr>
+            `;
+          });
+        }
+
+        document.getElementById("membersModal").classList.add('show');
+      } catch (error) {
+        alert("Failed to load members.");
+      }
+    }
+
+    function closeRentRecordsModal() {
+      document.getElementById("rentRecordsModal").classList.remove('show');
+    }
+
+    function closeMembersModal() {
+      document.getElementById("membersModal").classList.remove('show');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.remove('show');
+    }
+
+    document.getElementById("bookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        publishedDate: document.getElementById("publishedDate").value,
+        genre: document.getElementById("genre").value,
+        totalCopies: Number(document.getElementById("totalCopies").value),
+        availableCopies: Number(document.getElementById("totalCopies").value),
+        image: document.getElementById("image").value || "https://placehold.co/120x160"
+      };
+
+      try {
+        const res = await fetch("/api/books", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(book)
+        });
+        if (!res.ok) throw new Error("Failed");
+        loadBooks();
+        e.target.reset();
+        document.getElementById("successModal").classList.add('show');
+      } catch (error) {
+        alert("Failed to add book.");
+      }
+    });
+
+    function deleteBook(id) {
+      deleteBookId = id;
+      document.getElementById("deleteModal").classList.add('show');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById("deleteModal").classList.remove('show');
+      deleteBookId = null;
+    }
+
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+      if (!deleteBookId) return;
+      try {
+        const res = await fetch(`/api/books/${deleteBookId}`, { method: "DELETE" });
+        if (!res.ok) throw new Error("Failed");
+        closeDeleteModal();
+        loadBooks();
+        alert("Book deleted successfully!");
+      } catch (error) {
+        alert("Failed to delete book!");
+      }
+    });
+
+    async function openEditModal(id) {
+      try {
+        const res = await fetch(`/api/books/${id}`);
+        if (!res.ok) throw new Error("Failed");
+        const book = await res.json();
+
+        editingBookId = id;
+        document.getElementById("editTitle").value = book.title;
+        document.getElementById("editAuthor").value = book.author;
+        document.getElementById("editGenre").value = book.genre;
+        document.getElementById("editPublishedDate").value = new Date(book.publishedDate).toISOString().split("T")[0];
+        document.getElementById("editAvailableCopies").value = book.availableCopies;
+        document.getElementById("editTotalCopies").value = book.totalCopies;
+        document.getElementById("editImage").value = book.image;
+
+        document.getElementById("editModal").classList.add('show');
+      } catch (error) {
+        alert("Failed to load book data.");
+      }
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove('show');
+      editingBookId = null;
+    }
+
+    async function submitEdit() {
+      if (!editingBookId) return;
+      try {
+        const updatedBook = {
+          title: document.getElementById("editTitle").value,
+          author: document.getElementById("editAuthor").value,
+          genre: document.getElementById("editGenre").value,
+          publishedDate: document.getElementById("editPublishedDate").value,
+          availableCopies: Number(document.getElementById("editAvailableCopies").value),
+          totalCopies: Number(document.getElementById("editTotalCopies").value),
+          image: document.getElementById("editImage").value || "https://placehold.co/120x160"
+        };
+
+        const res = await fetch(`/api/books/${editingBookId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedBook)
+        });
+        if (!res.ok) throw new Error("Failed");
+        closeEditModal();
+        loadBooks();
+        alert("Book updated successfully!");
+      } catch (error) {
+        alert("Failed to update book.");
+      }
+    }
+
+    document.getElementById('hamburgerBtn').addEventListener('click', toggleMenu);
+    document.getElementById('closeMenu').addEventListener('click', closeMenuHandler);
+    document.getElementById('overlay').addEventListener('click', closeMenuHandler);
+    
+    document.querySelectorAll('.side-menu-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const section = this.getAttribute('data-section');
+        switchSection(section);
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("genreFilter").addEventListener("change", applyFilters);
+    document.getElementById("authorFilter").addEventListener("change", applyFilters);
+    document.getElementById("clearFilters").addEventListener("click", clearFilters);
+
+    document.getElementById('logoutButton').addEventListener('click', () => {
+      window.location.href = 'login.html';
+    });
+
+    if (!localStorage.getItem("Name")) {
+      localStorage.setItem("Name", "Admin");
+    }
+    const userName = localStorage.getItem("Name");
+    document.getElementById("navUserName").textContent = userName;
+
+    loadBooks();
+  </script>
+</body>
+</html>

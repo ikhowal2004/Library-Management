@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "publishedDate": "2008-08-01T00:00:00.000Z",
+    "genre": "Software Engineering",
+    "totalCopies": 5,
+    "availableCopies": 5,
+    "image": "https://m.media-amazon.com/images/I/41jEbK-jG+L.jpg"
+  },
+  {
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "publishedDate": "1999-10-30T00:00:00.000Z",
+    "genre": "Programming",
+    "totalCopies": 4,
+    "availableCopies": 4,
+    "image": "https://www.oreilly.com/covers/urn:orm:book:9780135956977/400w/"
+  }
+]
